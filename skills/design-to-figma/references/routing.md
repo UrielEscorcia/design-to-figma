@@ -5,7 +5,7 @@ Every request is routed here first, before the Decision Gates. Routing decides h
 ## 1. Authorize
 
 - **Read-only:** the user asks to review, critique, compare, explain or audit, or asks how something looks. A read-only request writes nothing: no Figma writes, no local file writes, no plan change. Read Figma as in [sync-rules.md](sync-rules.md), answer, and offer the change as a next step. Apply it only when the user asks. A file this skill did not create still gets the adoption reads and summary of [brownfield.md](brownfield.md) (steps 1 and 2), with nothing recorded.
-- **Change:** the user asks to create or modify. Continue with step 2.
+- **Change:** the user asks to create or modify. Continue with step 2. Choosing "record the adoption" after a read-only run is a change too: it runs the adoption step of [brownfield.md](brownfield.md) (summary and brief questions) and writes only the adoption records.
 - **Unclear** (for example "this card feels off"): ask once whether to change it or only review it, then wait.
 
 ## 2. Size
@@ -25,7 +25,7 @@ Anything else is **large**. The number of nodes or frames alone never decides th
 | Project mode | A new project, many screens, or a design system | [workflow-project.md](workflow-project.md), unchanged |
 | Ask | New work but the mode is unclear | The mode question in the Decision Gates |
 
-The small route skips the gates that are already settled: brief, category references, style, palette, proposals, file name and foundations. It reuses the existing system. It keeps all the Hard Rules, including preflight, reading Figma first, `figma-use`, never silently overwriting, the user's language and asking before spending credits. It also keeps the critique checklist on the changed area, the sync and the report. When the user approved the write path in an earlier run and the local files are there, the preflight report is one line.
+The small route skips the gates that are already settled: brief, category references, style, palette, proposals, file name and foundations. It reuses the existing system. It keeps all the Hard Rules, including preflight, reading Figma first, `figma-use`, never silently overwriting, the user's language and asking before spending credits. It also keeps, on the changed area, the critique lenses that cover the change with their refuter and the critique checklist ([iteration.md](iteration.md) step 7), plus the sync and the report. When the user approved the write path in an earlier run and the local files are there, the preflight report is one line.
 
 A small change that turns out to need a new decision (a new component, a new screen state, a style change) becomes large. Say so in one line and switch route.
 
@@ -59,4 +59,4 @@ When `DESIGN-PLAN.md` exists or is created, its `## Requests` section holds the 
 
 ## 6. Close with the route and risk
 
-The report adds the **Route and risk** line to the Output Contract: the route taken (read-only, small, screen or project, prefixed with `adopted` when [brownfield.md](brownfield.md) ran first), then `Risk: none` or `Risk: item N (<title>: reason), confirmed by the user`. Name the item by its number and title exactly as listed above (for example `Risk: item 6 (Adopted file structure: chips resized to 44 px), confirmed by the user`), never a number with a description of your own.
+The report adds the **Route and risk** line to the Output Contract: the route taken (read-only, small, screen or project), prefixed with `adopted, then` when [brownfield.md](brownfield.md) recorded the adoption this run, or `adopted (not recorded), then` when it ran its reads without recording (a read-only run), then `Risk: none` or `Risk: item N (<title>: reason), confirmed by the user`. Name the item by its number and title exactly as listed above (for example `Risk: item 6 (Adopted file structure: chips resized to 44 px), confirmed by the user`), never a number with a description of your own.

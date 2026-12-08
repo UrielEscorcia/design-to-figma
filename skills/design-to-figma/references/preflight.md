@@ -35,7 +35,7 @@ Claude Design is built into Claude; nothing to install. Confirm one of:
 - **Claude Code:** `/design`, or the Artifact tool with the Design type (found through `action: "quickstart"`, `intent: "design"`).
 - **Claude desktop or web (chat, Cowork, or the unified Claude experience):** Output → Design, or the Artifacts Design template. Claude Design now lives in Claude as artifacts, including design systems.
 
-If none is available, continue: show proposals as quick frames on a `🧪 Explorations` page in Figma ([proposals.md](proposals.md)) and say so in the report. Never route work to claude.ai/design projects (closing 2026-12-14).
+If none is available, continue: show proposals as quick frames on a `🧪 Explorations` page in Figma ([proposals.md](proposals.md)) and say so in the report. Never route work to claude.ai/design projects.
 
 ## 5. Local write path (by capability)
 

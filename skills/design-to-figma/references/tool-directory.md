@@ -51,7 +51,7 @@ Every Figma builder, including delegated subagents, receives in its prompt:
 ## Do not use X for Y
 
 - Do not use Claude Design output as the record of decisions. Figma is the record.
-- Do not use claude.ai/design projects for anything (closing 2026-12-14). Claude Design now lives in Claude as artifacts. Never call the `DesignSync` tool.
+- Do not use claude.ai/design projects for anything. Claude Design now lives in Claude as artifacts. Never call the `DesignSync` tool.
 - Do not call `use_figma` without loading `figma-use`. Do not build components without `figma-generate-library`, or screens without `figma-generate-design`.
 - Do not use impeccable for Figma writes; it has no Figma access. Do not use the Figma tools for product discovery.
 - Do not use `figma-generate-diagram` or FigJam skills for UI design.

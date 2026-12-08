@@ -360,7 +360,7 @@ oc="$(section "$d/SKILL.md" '^## Output Contract')"
 grep -qiE 'never drop a field' <<<"$oc" || { echo "FAIL SKILL.md Output Contract must never drop a field (S15)"; status=1; }
 grep -qiE 'reports only the fields it touched' <<<"$oc" && { echo "FAIL SKILL.md Output Contract must not let small runs drop fields (S15)"; status=1; }
 grep -E '^10\. \*\*Close' <<<"$gs" | grep -qiE 'Route and risk' || { echo "FAIL SKILL.md close step must end with the Route and risk line (S15)"; status=1; }
-grep -E '^9\. \*\*App-wide' "$r/iteration.md" | grep -qiE 'both, without asking' || { echo "FAIL iteration.md must write app-wide rules to DESIGN.md and the Brief page without asking (S15)"; status=1; }
+grep -E '^9\. \*\*App-wide' "$r/iteration.md" | grep -qiE 'in both' || { echo "FAIL iteration.md must write app-wide rules to DESIGN.md and the Brief page (S15)"; status=1; }
 section "$r/quality-bar.md" '^## Rules' | grep -qiE 'never fake a component state' || { echo "FAIL quality-bar.md must forbid faking component states (S15)"; status=1; }
 grep -qiE 'high-risk decisions included' <<<"$hr18" || { echo "FAIL Hard Rule 18 must recommend an option in high-risk decisions too (S15)"; status=1; }
 grep -qiE 'depend on another answer' <<<"$hr18" || { echo "FAIL Hard Rule 18 must ask dependent questions in a later turn (S15)"; status=1; }
@@ -523,6 +523,27 @@ if [[ -f "$bf" ]]; then
   grep -qiE 'one-off, not on the scale' <<<"$(section "$bf" '^## 4\.')" || { echo "FAIL brownfield.md must mark a one-change value in prose as one-off, not on the scale (S24 #2)"; status=1; }
 fi
 grep -E '^The report adds the \*\*Route and risk\*\*' "$r/routing.md" | grep -qiE 'title exactly as listed' && grep -E '^The report adds the \*\*Route and risk\*\*' "$r/routing.md" | grep -qF 'Risk: item N (<title>: reason)' || { echo "FAIL routing.md Risk line must name the item by its title exactly as listed (S24 #3)"; status=1; }
+
+# T1 in odd/tasks/consolidate-rules.md: contradictions resolved (S1, L3).
+aw="$(grep -E '^9\. \*\*App-wide' "$r/iteration.md")"
+grep -qiE 'without asking' <<<"$aw" && { echo "FAIL iteration.md app-wide rules must not apply without asking (consolidate S1, L3)"; status=1; }
+grep -qiE 'routing\.md[^.]*item 5|item 5[^.]*routing\.md' <<<"$aw" || { echo "FAIL iteration.md app-wide rules must be confirmed as routing.md high-risk item 5 (consolidate S1, L3)"; status=1; }
+small="$(section "$r/routing.md" '^## 2\.' | grep -E '^The small route skips')"
+grep -qiE 'lenses that cover the change[^.]*refuter[^.]*checklist' <<<"$small" || { echo "FAIL routing.md small route must keep the covering lenses, the refuter and the checklist (consolidate S1, L3)"; status=1; }
+if [[ -f "$bf" ]]; then
+  grep -E '^\*\*A change request\*\*' "$bf" | grep -qiE 'users, problem, dark mode' || { echo "FAIL brownfield.md change request must ask users, problem, dark mode (consolidate S1, L3)"; status=1; }
+  grep -E '^\*\*A change request\*\*' "$bf" | grep -qiE 'UI language and locale\)' && { echo "FAIL brownfield.md must infer the UI language and locale, not ask them (consolidate S1, L3)"; status=1; }
+  grep -E '^- \*\*Brief:' "$bf" | grep -qiE 'locale[^.]*observed' || { echo "FAIL brownfield.md brief must record the inferred locale as observed (consolidate S1, L3)"; status=1; }
+fi
+grep -rqE '2026-12-14|closing on|close on' "$d" && { echo "FAIL no dated claude.ai/design closing claim may remain (consolidate S1, L3)"; status=1; }
+grep -E '^\| Figma → local' "$r/sync-rules.md" | grep -qiE 'never (on )?a read-only run|except read-only' || { echo "FAIL sync-rules.md automatic sync must exclude read-only runs (consolidate S1)"; status=1; }
+section "$d/SKILL.md" '^## Output Contract' | grep -E 'Route and risk' | grep -qF 'Risk: item N (<title>: reason)' || { echo "FAIL SKILL.md Output Contract must use the routing.md Risk line format (consolidate S1)"; status=1; }
+grep -E '^The report adds the \*\*Route and risk\*\*' "$r/routing.md" | grep -qF 'adopted (not recorded)' || { echo "FAIL routing.md must define the 'adopted (not recorded)' route label (consolidate S1)"; status=1; }
+section "$r/routing.md" '^## 1\.' | grep -qiE 'record the adoption[^.]*change' || { echo "FAIL routing.md must route 'record the adoption' as a change (consolidate S1)"; status=1; }
+grep -E '^18\. ' "$d/SKILL.md" | grep -qiE 'each gate[^.]*(is )?(one|a) step' || { echo "FAIL Hard Rule 18 must treat each gate as one step (consolidate S1)"; status=1; }
+grep -qiE 'lenses the fixes touched' "$sl" && { echo "FAIL screen-loop.md must defer re-verify lens selection to critique-lenses.md (consolidate S1)"; status=1; }
+grep -qiE 'may change how much accent' "$r/proposals.md" && grep -qiE 'provided' <<<"$(grep -E '^Gate: do not generate' "$r/proposals.md")" && ! grep -qiE 'without a provided look' "$r/proposals.md" && { echo "FAIL proposals.md accent change must not apply to a provided look (consolidate S1)"; status=1; }
+grep -E 'Ask whether dark mode' "$r/minimal-system-checklist.md" | grep -qiE 'Light\+Dark|Light and Dark' || { echo "FAIL minimal-system-checklist.md dark mode must cover Light+Dark up front (consolidate S1)"; status=1; }
 
 # T7: README with install and usage for Claude Code and Claude Desktop.
 readme="README.md"  # relative to the repository root; the script cds there at the top
