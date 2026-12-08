@@ -39,7 +39,7 @@ It designs; it does not write product code.
 | 1. Figma | `claude plugin install figma@claude-plugins-official` | **Customize → Connectors**: add and connect Figma |
 | 2. Marketplace | `claude plugin marketplace add UrielEscorcia/design-to-figma` | **Customize → Plugins → Add → Add marketplace**: `UrielEscorcia/design-to-figma` |
 | 3. Plugin | `claude plugin install design-to-figma@design-to-figma` | Open **Design to figma** and select **Add** |
-| 4. Try it | New session: *"Design one screen in Figma: …"* | New chat: *"Design one screen in Figma: …"* |
+| 4. Try it | New session: `/design-to-figma:design-to-figma Design one screen in Figma: …` | New chat: *"Use the design-to-figma skill. Design one screen in Figma: …"* |
 
 ## What it does
 
@@ -172,7 +172,7 @@ Rebuild the copy only when impeccable releases a new version.
 
 ## Usage
 
-Ask in plain words. The skill loads when the request has a Figma destination:
+Ask in plain words. The skill loads when the request has a Figma destination; with smaller models, call it explicitly ([Start the flow reliably](#start-the-flow-reliably)):
 
 > *"Design a booking app for a barbershop in Figma: login, service list and checkout."*
 >
@@ -192,6 +192,34 @@ The first reply is always a **preflight report**:
 | Write path | the folder for `PRODUCT.md` / `DESIGN.md`; **confirm it here** |
 
 Then the brief starts, one question at a time. Questions with defined options (dark mode, approve or adjust, which team) come as a form with the recommended option first; open questions stay in the chat.
+
+### Start the flow reliably
+
+The skill is meant to load on its own when a request has a Figma destination. Smaller models (Sonnet, for example) sometimes skip it on the first prompt and go straight to the Figma tools: no preflight report, no brief, no questions. To make sure it runs, call it explicitly:
+
+| Surface | How to call it |
+|---|---|
+| Claude Code | Start the message with the slash command `/design-to-figma:design-to-figma`, then the request. Typing `/design` shows it in the menu. |
+| Claude Desktop | Type `/` in the message box and pick **design-to-figma** if your app lists skills there. Otherwise name it in the first sentence: *"Use the design-to-figma skill."* |
+
+You only need this on the first message of a chat. Once the skill is running, follow-up requests stay in its flow.
+
+**How to tell it loaded:** the first reply is the preflight report (above). A reply that already creates frames in Figma means the skill did not load. Stop it, start a new chat and call the skill explicitly.
+
+Prompt examples (any language works; the skill replies in yours):
+
+| Goal | Prompt |
+|---|---|
+| New project | `/design-to-figma:design-to-figma Design a booking app for a barbershop in Figma: login, service list and checkout.` |
+| One screen | `/design-to-figma:design-to-figma Design one screen in Figma: the pickup checkout for a coffee shop.` |
+| From a reference | `/design-to-figma:design-to-figma Design the invoice list in Figma. Use the attached screenshot as the visual reference and keep its colors and fonts.` |
+| Change existing work | `/design-to-figma:design-to-figma In my Figma file <link>, make the cards denser and change the primary color.` |
+| Review only | `/design-to-figma:design-to-figma Review the main screen of this Figma file and tell me what you would improve: <link>` |
+| A file the plugin did not create | `/design-to-figma:design-to-figma Adopt this Figma file and add a settings screen: <link>` |
+| Resume a project | `/design-to-figma:design-to-figma Continue the design plan in this folder.` |
+| Desktop, in Spanish | *"Usa la skill design-to-figma. Diseña en Figma un sistema de facturación, módulo por módulo."* |
+
+On Desktop, replace `/design-to-figma:design-to-figma` with *"Use the design-to-figma skill."* when the `/` menu does not list it.
 
 ### Request routing
 
@@ -326,7 +354,7 @@ A new version reaches you only when its version number changes; every change to 
 |---|---|
 | The preflight report says Figma tools BLOCKED | Install the Figma plugin (Code) or connect the Figma connector (Desktop), then start a new session or chat |
 | Figma calls fail with a limit error | Your seat has a low MCP limit; a Dev or Full seat is needed |
-| The skill does not load | Check that the plugin is enabled, start a new chat, and mention Figma in the request |
+| The skill does not load, or the agent goes straight to Figma | Check that the plugin is enabled, start a new chat and call the skill explicitly ([Start the flow reliably](#start-the-flow-reliably)) |
 | impeccable is installed but not used | Start a new session or chat; on Desktop, check it is listed under Skills |
 | Two copies of the plugin in Claude Code | One comes from the command line and one synced from your account; keep one |
 | Desktop's **Update** button is grey | You already have the latest version |
