@@ -14,7 +14,7 @@ When the user provided the look (a UI reference image, screenshots or an existin
 
 ## Where to show them
 
-Never target claude.ai/design projects and never call the `DesignSync` tool. Claude Design now lives in Claude as artifacts.
+Never claude.ai/design projects or the `DesignSync` tool (Hard Rule 6).
 
 | Surface | How |
 |---|---|

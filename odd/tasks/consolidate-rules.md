@@ -15,7 +15,7 @@ Consolidate the design-to-figma skill after the v0.7.1–v0.7.5 trial patches: o
 | ID | Specs | Task | Route | Status | Commit |
 |---|---|---|---|---|---|
 | T1 | S1 | Resolve the contradictions (after the user's decisions) with guards RED → GREEN | inline | done (guards RED 15 → GREEN; only the version guard fails until T3) | this commit |
-| T2 | S2, S3 | Single homes for duplicates and general principles for patch clusters; guards updated | inline | pending | — |
+| T2 | S2, S3 | Single homes for duplicates and general principles for patch clusters; guards updated | inline | done (guards RED 10 → GREEN; Hard Rule 18 257 → 204 words; scope narrowed in L4) | this commit |
 | T3 | S4, S5 | Stale text, guard scope, advisory statuses, v0.7.6 + CHANGELOG | inline | pending | — |
 
 ## Log
@@ -23,3 +23,4 @@ Consolidate the design-to-figma skill after the v0.7.1–v0.7.5 trial patches: o
 - **L1** (2026-12-08) User: "hola, puedes ver en que nos quedmaos y que pendientes tenemos a mejorar y asi decidir lo que falta por hacer, igual y antes de seguir con algo mas revisamos que podemos implementar pare mejorar todo". Chose "Consolidar reglas + limpiar avisos (Recomendado)".
 - **L2** (2026-12-08) Audit by gentle-ai-explore (task mxf5r4hw-1-pxry): 14 duplicate clusters, 10 contradictions, 7 patch clusters, stale DesignSync date (2026-12-14), estimated saving 45–65 lines (~2k tokens). Advisories R3-001…R3-005 and R2-read-only-adoption already fixed; S22/S23 deferred advisories never listed with IDs.
 - **L3** (2026-12-08) User decisions for S1: app-wide rules — "Confirmar antes de aplicar (Recomendado)"; small-route checks — "Lentes proporcionales + checklist (Recomendado)"; adoption brief — "Usuarios, problema, modo oscuro (Recomendado)" (language and locale inferred from the copy, marked observed); DesignSync — "Quitar la fecha, dejar la prohibición (Recomendado)".
+- **L4** (2026-12-08) Scope decision for T2 (technical): the point-of-use restatements that guards pin (one-change values in brownfield.md and critique-lenses.md, opt-ins in brownfield.md §3–§5, provenance, the tappable-resize sentence) stay where they are. The design-harness history shows that a rule kept in only one file gets skipped (T9 root cause: "the no-new-feature rule lived only in screen-loop.md"), so short reminders at the point of use are kept on purpose. Consolidated: the File name and collection-mode details now point to their homes, claude.ai/design points to Hard Rule 6, and Hard Rule 18 is shorter.

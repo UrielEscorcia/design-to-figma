@@ -545,6 +545,19 @@ grep -qiE 'lenses the fixes touched' "$sl" && { echo "FAIL screen-loop.md must d
 grep -qiE 'may change how much accent' "$r/proposals.md" && grep -qiE 'provided' <<<"$(grep -E '^Gate: do not generate' "$r/proposals.md")" && ! grep -qiE 'without a provided look' "$r/proposals.md" && { echo "FAIL proposals.md accent change must not apply to a provided look (consolidate S1)"; status=1; }
 grep -E 'Ask whether dark mode' "$r/minimal-system-checklist.md" | grep -qiE 'Light\+Dark|Light and Dark' || { echo "FAIL minimal-system-checklist.md dark mode must cover Light+Dark up front (consolidate S1)"; status=1; }
 
+# T2 in odd/tasks/consolidate-rules.md: single homes and a shorter Hard Rule 18 (S2, S3).
+for f in workflow-project.md workflow-screen.md tool-directory.md; do
+  grep -qF 'Tessera — Sign-in' "$r/$f" && { echo "FAIL $f must point to the File name gate, not restate it (consolidate S2)"; status=1; }
+  grep -qiE 'File name gate' "$r/$f" || { echo "FAIL $f must point to the File name gate in SKILL.md (consolidate S2)"; status=1; }
+done
+for f in workflow-project.md workflow-screen.md; do
+  grep -qiE 'Light and Dark modes when dark mode was requested' "$r/$f" && { echo "FAIL $f must take the collection modes from figma-structure.md (consolidate S2)"; status=1; }
+done
+for f in proposals.md tool-directory.md; do
+  grep -qF 'Hard Rule 6' "$r/$f" || { echo "FAIL $f must point to Hard Rule 6 for claude.ai/design (consolidate S2)"; status=1; }
+done
+(( $(grep -E '^18\. ' "$d/SKILL.md" | wc -w) <= 210 )) || { echo "FAIL Hard Rule 18 must stay at most 210 words (consolidate S3)"; status=1; }
+
 # T7: README with install and usage for Claude Code and Claude Desktop.
 readme="README.md"  # relative to the repository root; the script cds there at the top
 if [[ -f "$readme" ]]; then
