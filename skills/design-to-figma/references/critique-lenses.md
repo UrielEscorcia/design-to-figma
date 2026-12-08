@@ -17,7 +17,7 @@ Proportional, like [routing.md](routing.md): run the lenses that cover what chan
 
 When it is unclear which lenses cover a change, run all four. Resizing a tappable element (a chip, button or row, in width or height, directly or through its padding, label or layout) changes its touch target, so Accessibility runs too. A re-verify after a self-fix batch runs the lenses whose findings the batch fixed, plus the lenses that cover what the fixes changed. Say in one line which lenses ran and why.
 
-All lenses share the same `get_screenshot` renders of the frames under review. Take one render per frame per verify; the measurements come from new screenshots never.
+All lenses share the same `get_screenshot` renders of the frames under review. Take one render per frame per verify and never take new screenshots for a single lens.
 
 Measure with [measure.js](../assets/scripts/measure.js), a tested read-only `use_figma` script (load `figma-use` first). Read the file, replace the two parameter lines (`NODE_IDS` with the frame IDs under review, all of them in one call; `OPTIONS` with `textFloor` from `DESIGN.md` and `touch: false` for desktop-only frames), and send the whole file as the `use_figma` code. One call returns, for every frame:
 

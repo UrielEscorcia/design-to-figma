@@ -2,6 +2,25 @@
 
 All notable changes to the design-to-figma plugin. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Every version has a tag (`vX.Y.Z`) and a GitHub release with the Desktop zip attached.
 
+## [0.7.6] - 2026-12-08
+
+### Changed
+Rule consolidation after the v0.7.1–v0.7.5 trial fixes. Contradicting rules now agree:
+- An app-wide rule is high-risk item 5: its reach is measured and it is applied only after the user confirms (it was recorded and applied without asking).
+- A small change runs the critique lenses that cover it, with the refuter, plus the checklist (routing.md said the checklist only).
+- An adopted file's brief asks users, problem and dark mode; the UI language and locale are inferred from the copy and recorded as observed.
+- Read-only runs never sync Figma → local. The Risk line has one format, `Risk: item N (<title>: reason)`. Route labels (`adopted, then …`, `adopted (not recorded), then …`) are defined once in routing.md, and "record the adoption" is routed as a change.
+- Hard Rule 18 treats each large-route gate as one step and is shorter (257 → 204 words).
+- A re-verify uses the critique-lenses.md lens selection. A direction may vary the amount of accent only without a provided look. The dark-mode checklist covers Light and Dark up front.
+- The File name gate, the collection modes and the claude.ai/design ban have one home each; the other files point to them.
+- Page enumeration and the variable and style reads point to snapshot.js instead of a hand-written script.
+
+### Removed
+- The claude.ai/design closing date. The ban stays (Hard Rule 6).
+
+### Fixed
+- A garbled sentence in critique-lenses.md (shared renders) and a "step 3" reference in style-discovery.md that meant section 3.
+
 ## [0.7.5] - 2026-11-10
 
 ### Fixed

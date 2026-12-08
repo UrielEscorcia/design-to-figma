@@ -3,7 +3,7 @@ name: design-to-figma
 description: "MANDATORY first step to design, change or review any app, module, flow or screen in Figma, in any language. Load BEFORE reading attachments, figma-use, figma-generate-design or any Figma tool."
 license: MIT
 metadata:
-  version: "0.7.5"
+  version: "0.7.6"
   author: "Uriel Escorcia"
 ---
 
@@ -102,7 +102,7 @@ This sequence is the large route ([routing.md](references/routing.md)); the smal
 2. **Load or create the project context.**
    - Look for `PRODUCT.md` / `DESIGN.md` / `DESIGN-PLAN.md` in the confirmed folder, and for a Figma URL in the user's message.
    - If a Figma file exists with no `DESIGN.md` for its file key, adopt it first ([brownfield.md](references/brownfield.md)).
-   - If a Figma file exists, read it: enumerate pages with a read-only `use_figma` script, read each page with `get_metadata(nodeId=pageId)`, read variables and styles by script or `get_variable_defs`, take `get_screenshot` of key frames. Then compare with the sync frontmatter and snapshot ([sync-rules.md](references/sync-rules.md)). If `DESIGN-PLAN.md` exists, read it first and resume at the next unfinished item.
+   - If a Figma file exists, read it: run [snapshot.js](assets/scripts/snapshot.js) as in [sync-rules.md](references/sync-rules.md) (pages, frames, components, styles and variables in one call), read a page in detail with `get_metadata(nodeId=pageId)` when needed, and take `get_screenshot` of key frames. Then compare with the sync frontmatter and snapshot ([sync-rules.md](references/sync-rules.md)). If `DESIGN-PLAN.md` exists, read it first and resume at the next unfinished item.
    - If none exists, continue with step 3. Templates: [PRODUCT.template.md](assets/PRODUCT.template.md), [DESIGN.template.md](assets/DESIGN.template.md), [DESIGN-PLAN.template.md](assets/DESIGN-PLAN.template.md).
 3. **Product brief.** Interview the user before any style work: who the users are, the problem, the essential screens, the product name, the UI language and locale (for example Spanish, Mexico: dates, currency, number formats) and whether dark mode is needed (ask; never assume) (impeccable `init`, or the questions in [minimal-system-checklist.md](references/minimal-system-checklist.md)). Wait for the answers; write `PRODUCT.md`.
 4. **Style discovery.** Using the brief, first take the decisions the user already made (section 0), then research real products of the same category and get the user's confirmation of that list (category gate); then, for what was not provided, ask the style, research current references, present them with traits, get confirmation, and get the palette confirmed as swatches ([style-discovery.md](references/style-discovery.md)).

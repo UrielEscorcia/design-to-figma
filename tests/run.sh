@@ -71,7 +71,7 @@ fi
 grep -qiE 'last[ -]?sync' "$r/figma-structure.md" && { echo "FAIL figma-structure.md must not mention a Brief last-sync line"; status=1; }
 grep -qE 'Required tools:[^.]*get_design_context' "$r/preflight.md" && { echo "FAIL preflight.md must not require get_design_context"; status=1; }
 grep -rq '/design-sync' "$d" && { echo "FAIL /design-sync is outdated (Claude Design lives in Claude as artifacts); remove every mention"; status=1; }
-grep -qE 'figma\.root\.children' "$r/sync-rules.md" || { echo "FAIL sync-rules.md must enumerate pages with figma.root.children"; status=1; }
+grep -qE 'figma\.root\.children' "$d/assets/scripts/snapshot.js" && grep -qF 'snapshot.js' "$r/sync-rules.md" || { echo "FAIL sync-rules.md must enumerate pages with snapshot.js (figma.root.children)"; status=1; }
 
 # Content rules from the trial fixes and quality gate (T9).
 grep -qiE "user's language" "$d/SKILL.md" || { echo "FAIL SKILL.md must state the reply-in-the-user's-language rule"; status=1; }
@@ -479,7 +479,7 @@ section "$r/routing.md" '^## 1\.' | grep -E '^- \*\*Read-only' | grep -qF 'brown
 section "$d/SKILL.md" '^## Output Contract' | grep -E 'Quality passes' | grep -qiE 'counts of confirmed, refuted and unverifiable' || { echo "FAIL SKILL.md Output Contract must report lens finding counts (S21)"; status=1; }
 
 # T16 in odd/tasks/design-harness.md: v0.7.2 Desktop trial gaps, steps A and B (S22).
-hr18="$(grep -E '^18\. ' "$d/SKILL.md")"
+hr18="$(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ')"
 grep -qiE 'questions from different steps' <<<"$hr18" || { echo "FAIL SKILL.md Hard Rule 18 must keep questions from different steps in separate forms (S22 #1, #6)"; status=1; }
 grep -qiE 'preflight[^.]*adoption[^.]*change[^.]*next step' <<<"$hr18" || { echo "FAIL SKILL.md Hard Rule 18 must give the step order preflight, adoption, change, next step (S22 #6)"; status=1; }
 if [[ -f "$bf" ]]; then
@@ -557,6 +557,13 @@ for f in proposals.md tool-directory.md; do
   grep -qF 'Hard Rule 6' "$r/$f" || { echo "FAIL $f must point to Hard Rule 6 for claude.ai/design (consolidate S2)"; status=1; }
 done
 (( $(grep -E '^18\. ' "$d/SKILL.md" | wc -w) <= 210 )) || { echo "FAIL Hard Rule 18 must stay at most 210 words (consolidate S3)"; status=1; }
+
+# T3 in odd/tasks/consolidate-rules.md: stale and garbled text (S4).
+grep -qF 'from new screenshots never' "$cl" && { echo "FAIL critique-lenses.md shared-render sentence is garbled (consolidate S4)"; status=1; }
+grep -qF 'unverified note from step 3' "$sd" && { echo "FAIL style-discovery.md must name section 3, not step 3 (consolidate S4)"; status=1; }
+grep -qF 'figma.root.children.map' "$r/sync-rules.md" && { echo "FAIL sync-rules.md must enumerate pages with snapshot.js, not a hand-written script (consolidate S4)"; status=1; }
+section "$r/sync-rules.md" '^## Read before every step' | grep -E '^1\. ' | grep -qF 'snapshot.js' || { echo "FAIL sync-rules.md step 1 must run snapshot.js (consolidate S4)"; status=1; }
+grep -qF 'read each page with `get_metadata(nodeId=pageId)`' "$d/SKILL.md" && { echo "FAIL SKILL.md must read the file with snapshot.js, not page by page (consolidate S4)"; status=1; }
 
 # T7: README with install and usage for Claude Code and Claude Desktop.
 readme="README.md"  # relative to the repository root; the script cds there at the top

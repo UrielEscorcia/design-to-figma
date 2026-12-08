@@ -16,7 +16,7 @@ Consolidate the design-to-figma skill after the v0.7.1–v0.7.5 trial patches: o
 |---|---|---|---|---|---|
 | T1 | S1 | Resolve the contradictions (after the user's decisions) with guards RED → GREEN | inline | done (guards RED 15 → GREEN; only the version guard fails until T3) | this commit |
 | T2 | S2, S3 | Single homes for duplicates and general principles for patch clusters; guards updated | inline | done (guards RED 10 → GREEN; Hard Rule 18 257 → 204 words; scope narrowed in L4) | this commit |
-| T3 | S4, S5 | Stale text, guard scope, advisory statuses, v0.7.6 + CHANGELOG | inline | pending | — |
+| T3 | S4, S5 | Stale text, guard scope, advisory statuses, v0.7.6 + CHANGELOG | inline | done (guards RED 5 → GREEN; tests/run.sh exit 0) | this commit |
 
 ## Log
 
