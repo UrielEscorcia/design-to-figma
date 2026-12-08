@@ -15,7 +15,7 @@ Figma is the source of truth for design data. Local `PRODUCT.md` / `DESIGN.md` a
 Before each design step, fetch fresh state. `get_metadata` without a `nodeId` lists only the first page, because Figma loads pages incrementally. Never infer from it that other pages are missing or deleted.
 
 1. **Enumerate pages.** Load `figma-use`, then run [snapshot.js](../assets/scripts/snapshot.js) unchanged (Snapshot, below): one read-only `use_figma` call returns the pages with their top-level frames.
-2. **Read pages in detail when needed.** `get_metadata(nodeId=<pageId>)` for a page whose nodes the step needs. Take `get_screenshot` for specific frames.
+2. **Read pages in detail when needed.** snapshot.js returns names, not page IDs; get the page IDs with a one-line read-only `use_figma` lookup (`figma.root.children.map(p => ({id: p.id, name: p.name}))`), then `get_metadata(nodeId=<pageId>)` for a page whose nodes the step needs. Take `get_screenshot` for specific frames.
 3. **Read variables and styles.** The same snapshot.js output holds the variables with their values per mode and the text and effect styles; `get_variable_defs` reads one node's bindings.
 4. **Compare** with the snapshot to find manual edits, and state them to the user in one or two lines before building on them.
 

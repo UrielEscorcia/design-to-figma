@@ -531,18 +531,18 @@ grep -qiE 'routing\.md[^.]*item 5|item 5[^.]*routing\.md' <<<"$aw" || { echo "FA
 small="$(section "$r/routing.md" '^## 2\.' | grep -E '^The small route skips')"
 grep -qiE 'lenses that cover the change[^.]*refuter[^.]*checklist' <<<"$small" || { echo "FAIL routing.md small route must keep the covering lenses, the refuter and the checklist (consolidate S1, L3)"; status=1; }
 if [[ -f "$bf" ]]; then
-  grep -E '^\*\*A change request\*\*' "$bf" | grep -qiE 'users, problem, dark mode' || { echo "FAIL brownfield.md change request must ask users, problem, dark mode (consolidate S1, L3)"; status=1; }
+  grep -E '^- \*\*Brief:' "$bf" | grep -qiE 'users, problem, dark mode' || { echo "FAIL brownfield.md change request must ask users, problem, dark mode (consolidate S1, L3)"; status=1; }
   grep -E '^\*\*A change request\*\*' "$bf" | grep -qiE 'UI language and locale\)' && { echo "FAIL brownfield.md must infer the UI language and locale, not ask them (consolidate S1, L3)"; status=1; }
   grep -E '^- \*\*Brief:' "$bf" | grep -qiE 'locale[^.]*observed' || { echo "FAIL brownfield.md brief must record the inferred locale as observed (consolidate S1, L3)"; status=1; }
 fi
-grep -rqE '2026-12-14|closing on|close on' "$d" && { echo "FAIL no dated claude.ai/design closing claim may remain (consolidate S1, L3)"; status=1; }
+grep -rqiE 'claude\.ai/design[^.]*(clos|2026-)' "$d" && { echo "FAIL no dated claude.ai/design closing claim may remain (consolidate S1, L3)"; status=1; }
 grep -E '^\| Figma → local' "$r/sync-rules.md" | grep -qiE 'never (on )?a read-only run|except read-only' || { echo "FAIL sync-rules.md automatic sync must exclude read-only runs (consolidate S1)"; status=1; }
 section "$d/SKILL.md" '^## Output Contract' | grep -E 'Route and risk' | grep -qF 'Risk: item N (<title>: reason)' || { echo "FAIL SKILL.md Output Contract must use the routing.md Risk line format (consolidate S1)"; status=1; }
 grep -E '^The report adds the \*\*Route and risk\*\*' "$r/routing.md" | grep -qF 'adopted (not recorded)' || { echo "FAIL routing.md must define the 'adopted (not recorded)' route label (consolidate S1)"; status=1; }
 section "$r/routing.md" '^## 1\.' | grep -qiE 'record the adoption[^.]*change' || { echo "FAIL routing.md must route 'record the adoption' as a change (consolidate S1)"; status=1; }
-grep -E '^18\. ' "$d/SKILL.md" | grep -qiE 'each gate[^.]*(is )?(one|a) step' || { echo "FAIL Hard Rule 18 must treat each gate as one step (consolidate S1)"; status=1; }
+section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ' | grep -qiE 'each gate[^.]*(is )?(one|a) step' || { echo "FAIL Hard Rule 18 must treat each gate as one step (consolidate S1)"; status=1; }
 grep -qiE 'lenses the fixes touched' "$sl" && { echo "FAIL screen-loop.md must defer re-verify lens selection to critique-lenses.md (consolidate S1)"; status=1; }
-grep -qiE 'may change how much accent' "$r/proposals.md" && grep -qiE 'provided' <<<"$(grep -E '^Gate: do not generate' "$r/proposals.md")" && ! grep -qiE 'without a provided look' "$r/proposals.md" && { echo "FAIL proposals.md accent change must not apply to a provided look (consolidate S1)"; status=1; }
+grep -E '^Gate: do not generate' "$r/proposals.md" | grep -qiE 'without a provided look, a direction may change how much accent' || { echo "FAIL proposals.md accent change must not apply to a provided look (consolidate S1)"; status=1; }
 grep -E 'Ask whether dark mode' "$r/minimal-system-checklist.md" | grep -qiE 'Light\+Dark|Light and Dark' || { echo "FAIL minimal-system-checklist.md dark mode must cover Light+Dark up front (consolidate S1)"; status=1; }
 
 # T2 in odd/tasks/consolidate-rules.md: single homes and a shorter Hard Rule 18 (S2, S3).
@@ -556,12 +556,15 @@ done
 for f in proposals.md tool-directory.md; do
   grep -qF 'Hard Rule 6' "$r/$f" || { echo "FAIL $f must point to Hard Rule 6 for claude.ai/design (consolidate S2)"; status=1; }
 done
-(( $(grep -E '^18\. ' "$d/SKILL.md" | wc -w) <= 210 )) || { echo "FAIL Hard Rule 18 must stay at most 210 words (consolidate S3)"; status=1; }
+(( $(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ' | wc -w) <= 210 )) || { echo "FAIL Hard Rule 18 must stay at most 210 words (consolidate S3)"; status=1; }
 
 # T3 in odd/tasks/consolidate-rules.md: stale and garbled text (S4).
 grep -qF 'from new screenshots never' "$cl" && { echo "FAIL critique-lenses.md shared-render sentence is garbled (consolidate S4)"; status=1; }
 grep -qF 'unverified note from step 3' "$sd" && { echo "FAIL style-discovery.md must name section 3, not step 3 (consolidate S4)"; status=1; }
-grep -qF 'figma.root.children.map' "$r/sync-rules.md" && { echo "FAIL sync-rules.md must enumerate pages with snapshot.js, not a hand-written script (consolidate S4)"; status=1; }
+section "$r/sync-rules.md" '^## Read before every step' | grep -qiF 'page IDs' || { echo "FAIL sync-rules.md must say how page IDs are obtained for get_metadata (consolidate S4, verify defect 1)"; status=1; }
+grep -qF 'page IDs' <<<"$(grep -E 'If a Figma file exists, read it' "$d/SKILL.md")" || { echo "FAIL SKILL.md file read must say how page IDs are obtained (consolidate S4, verify defect 1)"; status=1; }
+(( $(grep -cF 'users, problem,' "$bf") == 1 )) || { echo "FAIL brownfield.md adoption brief questions must be stated once (consolidate S1, verify defect 2)"; status=1; }
+grep -qF 'getLocalEffectStylesAsync' "$d/assets/scripts/snapshot.js" && grep -qF 'valuesByMode' "$d/assets/scripts/snapshot.js" || { echo "FAIL snapshot.js must return effect styles and per-mode variable values that sync-rules.md step 3 relies on (review R3-002)"; status=1; }
 section "$r/sync-rules.md" '^## Read before every step' | grep -E '^1\. ' | grep -qF 'snapshot.js' || { echo "FAIL sync-rules.md step 1 must run snapshot.js (consolidate S4)"; status=1; }
 grep -qF 'read each page with `get_metadata(nodeId=pageId)`' "$d/SKILL.md" && { echo "FAIL SKILL.md must read the file with snapshot.js, not page by page (consolidate S4)"; status=1; }
 
