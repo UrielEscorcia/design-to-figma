@@ -17,7 +17,7 @@ Record answers in [PRODUCT.template.md](../assets/PRODUCT.template.md) form. Mar
 The user confirms the palette as swatches before any direction is generated ([style-discovery.md](style-discovery.md)).
 
 - Primary action, secondary action, background (default and subtle), surface, border, text (primary and muted), and feedback (success, warning, danger).
-- Ask whether dark mode is needed; never assume it. Create the semantic variables in a single-mode collection (Light); add a Dark mode only when asked.
+- Ask whether dark mode is needed; never assume it. Create the semantic variables in a single-mode collection (Light), or with Light and Dark modes up front when the user asked for dark mode; add a Dark mode later only when asked.
 - Check text contrast against its background: at least 4.5:1 for body text, 3:1 for large text and UI boundaries.
 - Map each role to a primitive scale value (see naming in [figma-structure.md](figma-structure.md)).
 

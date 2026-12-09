@@ -6,7 +6,7 @@ Figma is the source of truth for design data. Local `PRODUCT.md` / `DESIGN.md` a
 
 | Direction | Behavior |
 |---|---|
-| Figma → local `.md` | Automatic, at the end of every run (and when reading detects drift). |
+| Figma → local `.md` | Automatic, at the end of every run that may write, never on a read-only run ([routing.md](routing.md)), and when reading detects drift during such a run. |
 | Figma → Design System artifact | Write-only third target, one-way, when the user agreed and the tool and type exist: [design-system-artifact.md](design-system-artifact.md). Never take design data from the artifact; read it only to check a sync (the read-back in [design-system-artifact.md](design-system-artifact.md)). Otherwise tell the user the updated `DESIGN.md` is available as context. Never call the `DesignSync` tool and never target claude.ai/design projects. |
 | Local `.md` → Figma | Never automatic. Show the diff, then ask: **push to Figma** or **discard**. |
 
@@ -14,9 +14,9 @@ Figma is the source of truth for design data. Local `PRODUCT.md` / `DESIGN.md` a
 
 Before each design step, fetch fresh state. `get_metadata` without a `nodeId` lists only the first page, because Figma loads pages incrementally. Never infer from it that other pages are missing or deleted.
 
-1. **Enumerate pages.** Load `figma-use`, then run a read-only `use_figma` script that returns `figma.root.children.map(p => ({id: p.id, name: p.name}))`.
-2. **Read each page.** `get_metadata(nodeId=<pageId>)` for every page returned (frames, components). Take `get_screenshot` for specific frames.
-3. **Read variables and styles.** A read-only `use_figma` script using `figma.variables.getLocalVariableCollectionsAsync`, `figma.variables.getLocalVariablesAsync`, `figma.getLocalTextStylesAsync` and `figma.getLocalEffectStylesAsync`; or `get_variable_defs` for a node.
+1. **Enumerate pages.** Load `figma-use`, then run [snapshot.js](../assets/scripts/snapshot.js) unchanged (Snapshot, below): one read-only `use_figma` call returns the pages with their top-level frames.
+2. **Read pages in detail when needed.** snapshot.js returns names, not page IDs; get the page IDs with a one-line read-only `use_figma` lookup (`figma.root.children.map(p => ({id: p.id, name: p.name}))`), then `get_metadata(nodeId=<pageId>)` for a page whose nodes the step needs. Take `get_screenshot` for specific frames.
+3. **Read variables and styles.** The same snapshot.js output holds the variables with their values per mode and the text and effect styles; `get_variable_defs` reads one node's bindings.
 4. **Compare** with the snapshot to find manual edits, and state them to the user in one or two lines before building on them.
 
 A page that is in the snapshot but missing from step 1 is reported as missing only after the page list itself came from the script, never from an unscoped `get_metadata` call. Do not use `get_design_context` for reading state; it requires the `figma-design-to-code` skill and produces code-oriented output.

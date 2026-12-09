@@ -71,7 +71,7 @@ fi
 grep -qiE 'last[ -]?sync' "$r/figma-structure.md" && { echo "FAIL figma-structure.md must not mention a Brief last-sync line"; status=1; }
 grep -qE 'Required tools:[^.]*get_design_context' "$r/preflight.md" && { echo "FAIL preflight.md must not require get_design_context"; status=1; }
 grep -rq '/design-sync' "$d" && { echo "FAIL /design-sync is outdated (Claude Design lives in Claude as artifacts); remove every mention"; status=1; }
-grep -qE 'figma\.root\.children' "$r/sync-rules.md" || { echo "FAIL sync-rules.md must enumerate pages with figma.root.children"; status=1; }
+grep -qE 'figma\.root\.children' "$d/assets/scripts/snapshot.js" && grep -qF 'snapshot.js' "$r/sync-rules.md" || { echo "FAIL sync-rules.md must enumerate pages with snapshot.js (figma.root.children)"; status=1; }
 
 # Content rules from the trial fixes and quality gate (T9).
 grep -qiE "user's language" "$d/SKILL.md" || { echo "FAIL SKILL.md must state the reply-in-the-user's-language rule"; status=1; }
@@ -360,7 +360,7 @@ oc="$(section "$d/SKILL.md" '^## Output Contract')"
 grep -qiE 'never drop a field' <<<"$oc" || { echo "FAIL SKILL.md Output Contract must never drop a field (S15)"; status=1; }
 grep -qiE 'reports only the fields it touched' <<<"$oc" && { echo "FAIL SKILL.md Output Contract must not let small runs drop fields (S15)"; status=1; }
 grep -E '^10\. \*\*Close' <<<"$gs" | grep -qiE 'Route and risk' || { echo "FAIL SKILL.md close step must end with the Route and risk line (S15)"; status=1; }
-grep -E '^9\. \*\*App-wide' "$r/iteration.md" | grep -qiE 'both, without asking' || { echo "FAIL iteration.md must write app-wide rules to DESIGN.md and the Brief page without asking (S15)"; status=1; }
+grep -E '^9\. \*\*App-wide' "$r/iteration.md" | grep -qiE 'in both' || { echo "FAIL iteration.md must write app-wide rules to DESIGN.md and the Brief page (S15)"; status=1; }
 section "$r/quality-bar.md" '^## Rules' | grep -qiE 'never fake a component state' || { echo "FAIL quality-bar.md must forbid faking component states (S15)"; status=1; }
 grep -qiE 'high-risk decisions included' <<<"$hr18" || { echo "FAIL Hard Rule 18 must recommend an option in high-risk decisions too (S15)"; status=1; }
 grep -qiE 'depend on another answer' <<<"$hr18" || { echo "FAIL Hard Rule 18 must ask dependent questions in a later turn (S15)"; status=1; }
@@ -479,7 +479,7 @@ section "$r/routing.md" '^## 1\.' | grep -E '^- \*\*Read-only' | grep -qF 'brown
 section "$d/SKILL.md" '^## Output Contract' | grep -E 'Quality passes' | grep -qiE 'counts of confirmed, refuted and unverifiable' || { echo "FAIL SKILL.md Output Contract must report lens finding counts (S21)"; status=1; }
 
 # T16 in odd/tasks/design-harness.md: v0.7.2 Desktop trial gaps, steps A and B (S22).
-hr18="$(grep -E '^18\. ' "$d/SKILL.md")"
+hr18="$(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ')"
 grep -qiE 'questions from different steps' <<<"$hr18" || { echo "FAIL SKILL.md Hard Rule 18 must keep questions from different steps in separate forms (S22 #1, #6)"; status=1; }
 grep -qiE 'preflight[^.]*adoption[^.]*change[^.]*next step' <<<"$hr18" || { echo "FAIL SKILL.md Hard Rule 18 must give the step order preflight, adoption, change, next step (S22 #6)"; status=1; }
 if [[ -f "$bf" ]]; then
@@ -523,6 +523,50 @@ if [[ -f "$bf" ]]; then
   grep -qiE 'one-off, not on the scale' <<<"$(section "$bf" '^## 4\.')" || { echo "FAIL brownfield.md must mark a one-change value in prose as one-off, not on the scale (S24 #2)"; status=1; }
 fi
 grep -E '^The report adds the \*\*Route and risk\*\*' "$r/routing.md" | grep -qiE 'title exactly as listed' && grep -E '^The report adds the \*\*Route and risk\*\*' "$r/routing.md" | grep -qF 'Risk: item N (<title>: reason)' || { echo "FAIL routing.md Risk line must name the item by its title exactly as listed (S24 #3)"; status=1; }
+
+# T1 in odd/tasks/consolidate-rules.md: contradictions resolved (S1, L3).
+aw="$(grep -E '^9\. \*\*App-wide' "$r/iteration.md")"
+grep -qiE 'without asking' <<<"$aw" && { echo "FAIL iteration.md app-wide rules must not apply without asking (consolidate S1, L3)"; status=1; }
+grep -qiE 'routing\.md[^.]*item 5|item 5[^.]*routing\.md' <<<"$aw" || { echo "FAIL iteration.md app-wide rules must be confirmed as routing.md high-risk item 5 (consolidate S1, L3)"; status=1; }
+small="$(section "$r/routing.md" '^## 2\.' | grep -E '^The small route skips')"
+grep -qiE 'lenses that cover the change[^.]*refuter[^.]*checklist' <<<"$small" || { echo "FAIL routing.md small route must keep the covering lenses, the refuter and the checklist (consolidate S1, L3)"; status=1; }
+if [[ -f "$bf" ]]; then
+  grep -E '^- \*\*Brief:' "$bf" | grep -qiE 'users, problem, dark mode' || { echo "FAIL brownfield.md change request must ask users, problem, dark mode (consolidate S1, L3)"; status=1; }
+  grep -E '^\*\*A change request\*\*' "$bf" | grep -qiE 'UI language and locale\)' && { echo "FAIL brownfield.md must infer the UI language and locale, not ask them (consolidate S1, L3)"; status=1; }
+  grep -E '^- \*\*Brief:' "$bf" | grep -qiE 'locale[^.]*observed' || { echo "FAIL brownfield.md brief must record the inferred locale as observed (consolidate S1, L3)"; status=1; }
+fi
+grep -rqiE 'claude\.ai/design[^.]*(clos|2026-)' "$d" && { echo "FAIL no dated claude.ai/design closing claim may remain (consolidate S1, L3)"; status=1; }
+grep -E '^\| Figma → local' "$r/sync-rules.md" | grep -qiE 'never (on )?a read-only run|except read-only' || { echo "FAIL sync-rules.md automatic sync must exclude read-only runs (consolidate S1)"; status=1; }
+section "$d/SKILL.md" '^## Output Contract' | grep -E 'Route and risk' | grep -qF 'Risk: item N (<title>: reason)' || { echo "FAIL SKILL.md Output Contract must use the routing.md Risk line format (consolidate S1)"; status=1; }
+grep -E '^The report adds the \*\*Route and risk\*\*' "$r/routing.md" | grep -qF 'adopted (not recorded)' || { echo "FAIL routing.md must define the 'adopted (not recorded)' route label (consolidate S1)"; status=1; }
+section "$r/routing.md" '^## 1\.' | grep -qiE 'record the adoption[^.]*change' || { echo "FAIL routing.md must route 'record the adoption' as a change (consolidate S1)"; status=1; }
+section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ' | grep -qiE 'each gate[^.]*(is )?(one|a) step' || { echo "FAIL Hard Rule 18 must treat each gate as one step (consolidate S1)"; status=1; }
+grep -qiE 'lenses the fixes touched' "$sl" && { echo "FAIL screen-loop.md must defer re-verify lens selection to critique-lenses.md (consolidate S1)"; status=1; }
+grep -E '^Gate: do not generate' "$r/proposals.md" | grep -qiE 'without a provided look, a direction may change how much accent' || { echo "FAIL proposals.md accent change must not apply to a provided look (consolidate S1)"; status=1; }
+grep -E 'Ask whether dark mode' "$r/minimal-system-checklist.md" | grep -qiE 'Light\+Dark|Light and Dark' || { echo "FAIL minimal-system-checklist.md dark mode must cover Light+Dark up front (consolidate S1)"; status=1; }
+
+# T2 in odd/tasks/consolidate-rules.md: single homes and a shorter Hard Rule 18 (S2, S3).
+for f in workflow-project.md workflow-screen.md tool-directory.md; do
+  grep -qF 'Tessera — Sign-in' "$r/$f" && { echo "FAIL $f must point to the File name gate, not restate it (consolidate S2)"; status=1; }
+  grep -qiE 'File name gate' "$r/$f" || { echo "FAIL $f must point to the File name gate in SKILL.md (consolidate S2)"; status=1; }
+done
+for f in workflow-project.md workflow-screen.md; do
+  grep -qiE 'Light and Dark modes when dark mode was requested' "$r/$f" && { echo "FAIL $f must take the collection modes from figma-structure.md (consolidate S2)"; status=1; }
+done
+for f in proposals.md tool-directory.md; do
+  grep -qF 'Hard Rule 6' "$r/$f" || { echo "FAIL $f must point to Hard Rule 6 for claude.ai/design (consolidate S2)"; status=1; }
+done
+(( $(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ' | wc -w) <= 210 )) || { echo "FAIL Hard Rule 18 must stay at most 210 words (consolidate S3)"; status=1; }
+
+# T3 in odd/tasks/consolidate-rules.md: stale and garbled text (S4).
+grep -qF 'from new screenshots never' "$cl" && { echo "FAIL critique-lenses.md shared-render sentence is garbled (consolidate S4)"; status=1; }
+grep -qF 'unverified note from step 3' "$sd" && { echo "FAIL style-discovery.md must name section 3, not step 3 (consolidate S4)"; status=1; }
+section "$r/sync-rules.md" '^## Read before every step' | grep -qiF 'page IDs' || { echo "FAIL sync-rules.md must say how page IDs are obtained for get_metadata (consolidate S4, verify defect 1)"; status=1; }
+grep -qF 'page IDs' <<<"$(grep -E 'If a Figma file exists, read it' "$d/SKILL.md")" || { echo "FAIL SKILL.md file read must say how page IDs are obtained (consolidate S4, verify defect 1)"; status=1; }
+(( $(grep -cF 'users, problem,' "$bf") == 1 )) || { echo "FAIL brownfield.md adoption brief questions must be stated once (consolidate S1, verify defect 2)"; status=1; }
+grep -qF 'getLocalEffectStylesAsync' "$d/assets/scripts/snapshot.js" && grep -qF 'valuesByMode' "$d/assets/scripts/snapshot.js" || { echo "FAIL snapshot.js must return effect styles and per-mode variable values that sync-rules.md step 3 relies on (review R3-002)"; status=1; }
+section "$r/sync-rules.md" '^## Read before every step' | grep -E '^1\. ' | grep -qF 'snapshot.js' || { echo "FAIL sync-rules.md step 1 must run snapshot.js (consolidate S4)"; status=1; }
+grep -qF 'read each page with `get_metadata(nodeId=pageId)`' "$d/SKILL.md" && { echo "FAIL SKILL.md must read the file with snapshot.js, not page by page (consolidate S4)"; status=1; }
 
 # T7: README with install and usage for Claude Code and Claude Desktop.
 readme="README.md"  # relative to the repository root; the script cds there at the top

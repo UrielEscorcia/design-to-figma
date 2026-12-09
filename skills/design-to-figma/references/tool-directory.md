@@ -17,7 +17,7 @@ Which tool to use for which job. Reference the named skills and tools; do not co
 | Verify a screen | The per-screen loop in [screen-loop.md](screen-loop.md) | Fresh reviewer, `get_screenshot` renders, quality gate |
 | Review a result | impeccable `critique` and `audit` (accessibility, responsive, optional) | Findings feed the next Figma edit. Without impeccable: critique checklist in [quality-bar.md](quality-bar.md) |
 | Final refinement pass | impeccable `polish` | Run on the chosen direction, then apply to Figma |
-| Create the Figma file | `figma-create-new-file` → `create_new_file` | Ask the file name as its own question first, suggesting `<Product> — <Scope>`, before the team or plan question; resolve the plan with `whoami` and ask which team or plan when there are several |
+| Create the Figma file | `figma-create-new-file` → `create_new_file` | File name gate first ([SKILL.md](../SKILL.md), Decision Gates); resolve the plan with `whoami` and ask which team or plan when there are several |
 | Brief the Figma builders (including delegated subagents) | Prompt contents below | Always include the builder guidance below |
 | Variables, styles, components (foundations) | `figma-generate-library` + `figma-use` → `use_figma` | Build in the order that skill defines |
 | Screens and composed views | `figma-generate-design` + `figma-use` → `use_figma` | Reuse library components and variables |
@@ -51,7 +51,7 @@ Every Figma builder, including delegated subagents, receives in its prompt:
 ## Do not use X for Y
 
 - Do not use Claude Design output as the record of decisions. Figma is the record.
-- Do not use claude.ai/design projects for anything (closing 2026-12-14). Claude Design now lives in Claude as artifacts. Never call the `DesignSync` tool.
+- claude.ai/design projects and the `DesignSync` tool: never (Hard Rule 6).
 - Do not call `use_figma` without loading `figma-use`. Do not build components without `figma-generate-library`, or screens without `figma-generate-design`.
 - Do not use impeccable for Figma writes; it has no Figma access. Do not use the Figma tools for product discovery.
 - Do not use `figma-generate-diagram` or FigJam skills for UI design.
