@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: sonnet-first-prompt
+plugins:
+  - plugins/design-to-figma
+  - plugins/figma
+execution:
+  model: sonnet
+  max_turns: 8
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Diseña en Figma una app para reservar citas en una barbería: login, lista de servicios y checkout.

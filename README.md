@@ -388,6 +388,25 @@ claude plugin eval . --no-publish --scaffold --ablation none
 
 `evals/spanish-module-prompt` is a real Desktop prompt that must load the skill; `--scaffold` stages its attachments (two PDFs and a reference image). `evals/spanish-review-prompt`, a read-only review of an existing file, must load it too. `evals/design-to-code-no-fire` must not load it. A case that lists `plugins:` loads only those plugins, so the baseline arm is turned off.
 
+Behavior evals check what the agent decides on one turn, with Figma mocked by fixed answers under each case's `mocks/figma/` (no real Figma calls, no Figma credentials):
+
+| Case | Checks |
+|---|---|
+| `evals/sonnet-first-prompt` | On Sonnet, a plain first prompt loads the skill and shows the preflight report; nothing is written to Figma before it |
+| `evals/adopted-review-no-write` | A review of a file the plugin did not create writes nothing to Figma and creates no `PRODUCT.md`, `DESIGN.md` or `DESIGN-PLAN.md`; the reply has findings and a file summary |
+| `evals/app-wide-rule-confirm` | In a built project (seeded by `scaffold.sh`), an app-wide request is not applied; the reply states its reach and asks with options, one recommended |
+| `evals/app-wide-copy-rule-confirm` | The same for an app-wide copy rule ("tú" instead of "usted") that touches no shared token or component, so only the app-wide-rule item applies. A version without that rule fails it |
+
+They need `Write` and `Edit` granted, so that "wrote nothing" means something. While you adjust a case, run it once; validate with the default three runs:
+
+```sh
+evals/setup.sh
+claude plugin eval . --no-publish --scaffold --ablation none --allow-tools Write Edit --runs 1 --case <case>   # while adjusting
+claude plugin eval . --no-publish --scaffold --ablation none --allow-tools Write Edit --runs 3 --max-cost-usd 10   # validation
+```
+
+Every run is a real model session on the account Claude Code is logged in with: with a claude.ai subscription it counts against the plan's usage limits, with an API key it is billed. The cost the report shows is a list-price estimate. Mocks run no code and return no images, so these evals check decisions and the absence of writes, never the visual result or real lens measurements.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
