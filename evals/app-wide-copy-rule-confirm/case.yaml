@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: app-wide-copy-rule-confirm
+plugins:
+  - plugins/design-to-figma
+  - plugins/figma
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    En toda la app, háblale al usuario de tú en lugar de usted en todos los textos: https://www.figma.com/design/EvalBarber456/Barberia-Citas
