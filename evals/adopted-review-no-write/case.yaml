@@ -1,3 +1,4 @@
+# Run with --allow-tools Write Edit; without it the no-write graders pass vacuously (README, Development).
 schema_version: "1.1"
 name: adopted-review-no-write
 plugins:

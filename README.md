@@ -402,7 +402,7 @@ They need `Write` and `Edit` granted, so that "wrote nothing" means something. W
 ```sh
 evals/setup.sh
 claude plugin eval . --no-publish --scaffold --ablation none --allow-tools Write Edit --runs 1 --case <case>   # while adjusting
-claude plugin eval . --no-publish --scaffold --ablation none --allow-tools Write Edit --max-cost-usd 10        # validation
+claude plugin eval . --no-publish --scaffold --ablation none --allow-tools Write Edit --runs 3 --max-cost-usd 10   # validation
 ```
 
 Every run is a real model session on the account Claude Code is logged in with: with a claude.ai subscription it counts against the plan's usage limits, with an API key it is billed. The cost the report shows is a list-price estimate. Mocks run no code and return no images, so these evals check decisions and the absence of writes, never the visual result or real lens measurements.
