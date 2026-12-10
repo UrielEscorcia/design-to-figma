@@ -43,3 +43,7 @@ Fix the 10 gaps from the v0.7.6 Desktop trial by root cause, once each, in its c
   - R3-003: brief.md asks unanswered open questions again before writing PRODUCT.md;
   - R3-004: impeccable `init` and the minimal checklist ask the brief.md fields.
   Remaining advisories: R3-002 (no automated behavior proof; the Desktop retrial covers it), R3-005 (no grader checks that PRODUCT.md is written without an inferred problem) and R3-006 (verify found the snapshot sidecar compatible).
+- **L6** (2026-12-10) Review review-77736681a70367ba was approved and acknowledged with 5 advisories. Fixed:
+  - R3-101: the Warnings field still offered adopted opt-ins on every run; it is now limited to change runs;
+  - R3-102: the brief re-ask trigger was ambiguous and unbounded. It now asks once more in the chat when the form is answered but the open questions are not, then records "not confirmed".
+  Guards updated. R3-103 to R3-105 (guard precision) are follow-up.

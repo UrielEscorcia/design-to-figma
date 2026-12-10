@@ -128,7 +128,7 @@ End every run with a short report containing every field below, in this order, s
 - **Sync status:** local files written (path, or "delivered as downloads"), the `.impeccable/` folder when impeccable created it (part of the shareable project folder), last-sync timestamp (local files only), and that the updated `DESIGN.md` is available as design-system context.
 - **Design System artifact:** its link and last sync, or "skipped: reason".
 - **Pending conflicts:** each local-only change awaiting "push to Figma" or "discard", and any item where both sides changed. Write "none" when clear.
-- **Warnings:** impeccable absent (fallback used), seat limit risk, skipped steps. On an adopted file, the opt-ins are offered in the next-step form ([brownfield.md](references/brownfield.md), Report), never only listed here.
+- **Warnings:** impeccable absent (fallback used), seat limit risk, skipped steps. On an adopted file, a change run's opt-ins are offered in the next-step form ([brownfield.md](references/brownfield.md), Report), never only listed here.
 
 After the report, ask the next-step question through the form (Hard Rule 18), never as loose text. On an adopted file, a change run's question is the opt-in form ([brownfield.md](references/brownfield.md), Report); a read-only run keeps its own choices ([brownfield.md](references/brownfield.md) section 3).
 
