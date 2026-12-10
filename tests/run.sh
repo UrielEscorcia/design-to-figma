@@ -599,7 +599,15 @@ section "$d/SKILL.md" '^## Output Contract' | grep -qiE 'next-step question[^.]*
 if [[ -f "$bf" ]]; then
   grep -E '^2\. Pick the representative' "$bf" | grep -qiE 'never skip' || { echo "FAIL brownfield.md must never skip measure.js (trial-v076 S4)"; status=1; }
   grep -E '^- Write .PRODUCT\.md.' "$bf" | grep -qF 'Health' && grep -E '^- Write .PRODUCT\.md.' "$bf" | grep -qF 'Sync snapshot' || { echo "FAIL brownfield.md DESIGN.md must carry the Health counts and the Sync snapshot (trial-v076 S4)"; status=1; }
+else
+  echo "FAIL missing references/brownfield.md (trial-v076 S4)"; status=1
 fi
+# Review and verify follow-ups (trial-v076 L5).
+grep -E '^After the report, ask the next-step' "$d/SKILL.md" | grep -qiE "change run's question is the opt-in form.*read-only run keeps its own choices" || { echo "FAIL SKILL.md closing question: opt-in form only on adopted change runs, read-only keeps its own choices (trial-v076 L5)"; status=1; }
+grep -E '^\*\*Adopted file\*\*' "$r/brief.md" | grep -qiE 'no Dark mode or frames' || { echo "FAIL brief.md adopted dark-mode condition must match brownfield.md (trial-v076 L5)"; status=1; }
+grep -qiE 'ask them again' "$r/brief.md" || { echo "FAIL brief.md must ask unanswered open questions again before writing (trial-v076 L5)"; status=1; }
+for f in workflow-project.md workflow-screen.md; do grep -E 'impeccable present' "$r/$f" | grep -qF 'brief.md' || { echo "FAIL $f impeccable init must ask the brief.md fields (trial-v076 L5)"; status=1; }; done
+grep -qiE 'say why in its description' <<<"$(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ')" || { echo "FAIL Hard Rule 18 must give the recommendation's reason in its description (trial-v076 L5)"; status=1; }
 grep -qE '^## Health' "$d/assets/DESIGN.template.md" || { echo "FAIL DESIGN.template.md must have a Health section (trial-v076 S4)"; status=1; }
 
 # T7: README with install and usage for Claude Code and Claude Desktop.

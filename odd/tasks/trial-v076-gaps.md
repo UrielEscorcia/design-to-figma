@@ -35,3 +35,11 @@ Fix the 10 gaps from the v0.7.6 Desktop trial by root cause, once each, in its c
   - after a write, C's fixed mock returned the old text, so the agent correctly reported the write unconfirmed and ran no lenses.
   With those fixed, B passes on v0.7.6 2/2: an eval has no question form, so all brief questions are written as text, and the Desktop gap (open questions dropped by the form) cannot be reproduced. C cannot be reproduced either: fixed mocks cannot reflect a write, and in Desktop the lens skip came after a long session.
 - **L4** (2026-12-10) User: "Validar en Desktop, quitar C (Recomendado)". B is kept as a regression guard (v0.7.7 3/3, $0.61). C is removed. sonnet-first-prompt gained get_metadata and get_screenshot mocks. The B and C gaps are validated with a short Desktop retrial of v0.7.7.
+- **L5** (2026-12-10) Review review-fcafcc268f14164d was approved and acknowledged with 6 advisories. Independent verify (task mxi0ngo1-5-pbff): S3 and S4 pass textually; S1, S2 and S5 partial, with 2 defects. Fixed in a follow-up commit with 6 guards (RED 6 → GREEN, tests/run.sh exit 0):
+  - verify 1: the adopted-file opt-in form also covered read-only runs. Now only change runs end with it; read-only keeps the brownfield.md §3 choices;
+  - verify 2: brief.md's adopted dark-mode condition now matches brownfield.md;
+  - the lost "in its description" is restored in Hard Rule 18 (202 words);
+  - R3-001: the S4 guards FAIL when brownfield.md is missing;
+  - R3-003: brief.md asks unanswered open questions again before writing PRODUCT.md;
+  - R3-004: impeccable `init` and the minimal checklist ask the brief.md fields.
+  Remaining advisories: R3-002 (no automated behavior proof; the Desktop retrial covers it), R3-005 (no grader checks that PRODUCT.md is written without an inferred problem) and R3-006 (verify found the snapshot sidecar compatible).
