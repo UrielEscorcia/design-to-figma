@@ -605,7 +605,7 @@ fi
 # Review and verify follow-ups (trial-v076 L5).
 grep -E '^After the report, ask the next-step' "$d/SKILL.md" | grep -qiE "change run's question is the opt-in form.*read-only run keeps its own choices" || { echo "FAIL SKILL.md closing question: opt-in form only on adopted change runs, read-only keeps its own choices (trial-v076 L5)"; status=1; }
 grep -E '^\*\*Adopted file\*\*' "$r/brief.md" | grep -qiE 'no Dark mode or frames' || { echo "FAIL brief.md adopted dark-mode condition must match brownfield.md (trial-v076 L5)"; status=1; }
-grep -qiE 'ask them once more[^.]*before writing .PRODUCT\.md.' "$r/brief.md" || { echo "FAIL brief.md must ask unanswered open questions once more before writing PRODUCT.md (trial-v076 L5)"; status=1; }
+grep -qiE 'missing ones once more[^.]*wait for the reply before writing .PRODUCT\.md.[^.]*not confirmed. only after' "$r/brief.md" || { echo "FAIL brief.md must ask unanswered open questions once more before writing PRODUCT.md (trial-v076 L5)"; status=1; }
 section "$d/SKILL.md" '^## Output Contract' | grep -E 'Warnings' | grep -qiE "change run's opt-ins" || { echo "FAIL SKILL.md Warnings must limit the adopted opt-in form to change runs (trial-v076 L5)"; status=1; }
 for f in workflow-project.md workflow-screen.md; do grep -E 'impeccable present' "$r/$f" | grep -qF 'brief.md' || { echo "FAIL $f impeccable init must ask the brief.md fields (trial-v076 L5)"; status=1; }; done
 grep -qiE 'say why in its description' <<<"$(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ')" || { echo "FAIL Hard Rule 18 must give the recommendation's reason in its description (trial-v076 L5)"; status=1; }

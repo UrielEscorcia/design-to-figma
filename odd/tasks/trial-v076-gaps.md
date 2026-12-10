@@ -47,3 +47,6 @@ Fix the 10 gaps from the v0.7.6 Desktop trial by root cause, once each, in its c
   - R3-101: the Warnings field still offered adopted opt-ins on every run; it is now limited to change runs;
   - R3-102: the brief re-ask trigger was ambiguous and unbounded. It now asks once more in the chat when the form is answered but the open questions are not, then records "not confirmed".
   Guards updated. R3-103 to R3-105 (guard precision) are follow-up.
+- **L7** (2026-12-10) Review review-66de986d5e0db377 was approved and acknowledged with 2 advisories. Fixed:
+  - R3-202: the re-ask now waits for the reply before writing PRODUCT.md and covers a partial answer (for example the problem alone);
+  - R3-201: the guard now pins the wait and the "not confirmed only after" bound.

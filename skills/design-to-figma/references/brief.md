@@ -11,7 +11,7 @@ The brief is one gate (Gate sequence step 1). This table is the single list of i
 | UI language and locale | always | options in the form, the locale inferred from the request or the file recommended (dates, currency, number formats) |
 | Dark mode | always | options in the form; never assumed |
 
-Send the open questions as one chat message and the defined-option questions in one form, in the same turn (Hard Rule 18). Wait for the answers. When the user answers the form but not the open questions in the chat, ask them once more in the chat before writing `PRODUCT.md`; if they stay unanswered, or the user says to skip them, record "not confirmed".
+Send the open questions as one chat message and the defined-option questions in one form, in the same turn (Hard Rule 18). Wait for the answers. When any open question is left unanswered (all of them, or only one, such as the problem), ask the missing ones once more in the chat and wait for the reply before writing `PRODUCT.md`; record "not confirmed" only after that reply leaves them unanswered or the user says to skip them.
 
 Never write an inferred answer in place of asking. An answer the user skipped is recorded as "not confirmed"; a value the file shows is recorded as observed, and one guessed from the screens or research as inferred, never as confirmed.
 
