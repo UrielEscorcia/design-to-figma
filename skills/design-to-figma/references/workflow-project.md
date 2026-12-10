@@ -6,7 +6,7 @@ Use when the user wants a design system plus several screens. Read Figma before 
 
 - impeccable present: run `init`; it interviews and writes `PRODUCT.md`.
 - Absent: ask the brief questions in [minimal-system-checklist.md](minimal-system-checklist.md) and fill [PRODUCT.template.md](../assets/PRODUCT.template.md).
-- Ask who the users are, the problem, the essential screens, the product name and the UI language and locale (all UI copy uses it). The brief always comes before style discovery. Ask whether dark mode is needed; record the answer in `PRODUCT.md`. Ask once, as its own question after the brief, whether to keep a Design System artifact synced from Figma ([design-system-artifact.md](design-system-artifact.md)); record the answer.
+- Ask the brief fields in [brief.md](brief.md) (the UI language and locale apply to all UI copy). The brief always comes before style discovery; record the answers in `PRODUCT.md`. Ask once, as its own question after the brief, whether to keep a Design System artifact synced from Figma ([design-system-artifact.md](design-system-artifact.md)); record the answer.
 - Optional discovery for the overall experience: impeccable `shape`.
 - Wait for answers before continuing; do not invent product decisions.
 

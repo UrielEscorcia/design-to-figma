@@ -65,6 +65,10 @@ Foundations: approved by the user on <date> (foundations and components, before 
 - Do: <rule>
 - Don't: <rule>
 
+## Health
+
+<Adopted files only: the measure.js counts at adoption (unbound values, contrast and text-floor failures, touch targets below 44 pt, detached candidates), with the date and frames measured. Never "measured" without counts.>
+
 ## Sync snapshot
 
 Compact record used to detect manual Figma edits (see references/sync-rules.md). Sorted alphabetically; no node IDs. Move to `DESIGN.sync.json` when it exceeds 150 lines.

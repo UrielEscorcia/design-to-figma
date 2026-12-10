@@ -92,4 +92,4 @@ Where the surface has subagents (Claude Code), run each lens as a fresh, isolate
 
 ## Report
 
-The user review gets a **Lenses** field ([screen-loop.md](screen-loop.md) step 6): which lenses ran, and the confirmed findings per lens with their fix or Open gaps entry. Refuted findings are counted, not listed. For example: "Ran all four. Accessibility: 1 confirmed, fixed (P1 contrast on node 123:456); System consistency: 2 unbound values, bound; 1 refuted."
+The user review gets a **Lenses** field ([screen-loop.md](screen-loop.md) step 6): which lenses ran, and the confirmed findings per lens with their fix or Open gaps entry. Refuted findings are counted, not listed. For example: "Lenses: all four · 3 confirmed · 1 refuted · 0 unverifiable. Accessibility: P1 contrast on node 123:456, fixed; System consistency: 2 unbound values, bound."

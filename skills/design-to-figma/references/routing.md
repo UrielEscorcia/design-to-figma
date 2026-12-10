@@ -51,7 +51,7 @@ Before applying a high-risk change, measure its reach with a read-only `use_figm
 - **Undo:** how the change is reverted (an edit back, a rebind, Figma version history), or "not cleanly" when it breaks bindings or instances. Name the plan states that go back to `built`.
 - **Smaller option:** the local alternative when one exists (an instance override, a screen-level change), or "none".
 
-Ask the user to apply it, take the smaller option or cancel, and wait. Without a yes, apply nothing. When a plan exists, record the answer in its Requests log. After a yes, a small change stays on the inline route.
+Ask the user to apply it, take the smaller option or cancel, and wait; the question names the item by its number and title (for example `High risk: item 5 (App-wide rules)`). Without a yes, apply nothing. When a plan exists, record the answer in its Requests log. After a yes, a small change stays on the inline route.
 
 ## 5. Record requests verbatim
 
