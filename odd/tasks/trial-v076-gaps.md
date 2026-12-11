@@ -19,7 +19,7 @@ Fix the 10 gaps from the v0.7.6 Desktop trial by root cause, once each, in its c
 | T3 | S3 | Small-change close: lenses always, quality field with counts | inline | done (guards RED → GREEN; 16 new guards, tests/run.sh exit 0) | see git log |
 | T4 | S1 | Question and report presentation | inline | done (guards RED → GREEN; 16 new guards, tests/run.sh exit 0) | see git log |
 | T5 | S4 | Adoption outputs: measure.js counts, Sync snapshot | inline | done (guards RED → GREEN; 16 new guards, tests/run.sh exit 0) | see git log |
-| T6 | S1–S5 | v0.7.7, CHANGELOG, evals GREEN, review, PR | inline | pending | — |
+| T6 | S1–S5 | v0.7.7, CHANGELOG, evals GREEN, review, PR | inline | done (tests/run.sh exit 0; brief eval 3/3; 4 reviews approved; PR opened) | see git log |
 
 ## Log
 
