@@ -15,6 +15,10 @@ scope: <full | minimal>
 
 <Primary user, situation, job to be done.>
 
+## Problem
+
+<What is wrong or missing for the users today, in the user's words (confirmed by the user), or "not confirmed".>
+
 ## Product Purpose
 
 <What the product makes possible.>

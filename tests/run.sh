@@ -568,6 +568,49 @@ grep -qF 'getLocalEffectStylesAsync' "$d/assets/scripts/snapshot.js" && grep -qF
 section "$r/sync-rules.md" '^## Read before every step' | grep -E '^1\. ' | grep -qF 'snapshot.js' || { echo "FAIL sync-rules.md step 1 must run snapshot.js (consolidate S4)"; status=1; }
 grep -qF 'read each page with `get_metadata(nodeId=pageId)`' "$d/SKILL.md" && { echo "FAIL SKILL.md must read the file with snapshot.js, not page by page (consolidate S4)"; status=1; }
 
+# odd/tasks/trial-v076-gaps.md T2: one canonical list of brief fields (S2).
+br="$r/brief.md"
+if [[ -f "$br" ]]; then
+  grep -E '^\| Users ' "$br" | grep -qiE 'open[^|]*chat' || { echo "FAIL brief.md must ask users as an open question in the chat (trial-v076 S2)"; status=1; }
+  grep -E '^\| Problem ' "$br" | grep -qiE 'open[^|]*chat' || { echo "FAIL brief.md must ask the problem as an open question in the chat (trial-v076 S2)"; status=1; }
+  grep -E '^\| Problem ' "$br" | grep -qiE 'always' || { echo "FAIL brief.md must always ask the problem (trial-v076 S2)"; status=1; }
+  grep -E '^\| Product name ' "$br" | grep -qiE 'one (marked )?recommended' || { echo "FAIL brief.md name suggestions must mark one recommended (trial-v076 S2)"; status=1; }
+  grep -qiE 'never write an inferred answer' "$br" || { echo "FAIL brief.md must never write an inferred answer in place of asking (trial-v076 S2)"; status=1; }
+else
+  echo "FAIL missing references/brief.md (trial-v076 S2)"; status=1
+fi
+grep -qE '^## Problem' "$d/assets/PRODUCT.template.md" || { echo "FAIL PRODUCT.template.md must have a Problem section (trial-v076 S2)"; status=1; }
+grep -E '^1\. \*\*Brief' <<<"$(section "$d/SKILL.md" '^## Gate sequence')" | grep -qF 'brief.md' || { echo "FAIL SKILL.md gate step 1 must point to brief.md (trial-v076 S2)"; status=1; }
+for f in workflow-project.md workflow-screen.md brownfield.md; do grep -qF '(brief.md)' "$r/$f" || { echo "FAIL $f must point to brief.md (trial-v076 S2)"; status=1; }; done
+
+# T3: a small change always runs its lenses and reports them with counts (S3).
+grep -E '^7\. \*\*' "$r/iteration.md" | grep -qiE 'never skip[^.]*small' || { echo "FAIL iteration.md step 7 must never skip the lenses because a change looks small (trial-v076 S3)"; status=1; }
+grep -E '^8\. \*\*' "$r/iteration.md" | grep -qiE 'every field' || { echo "FAIL iteration.md step 8 must report every Output Contract field (trial-v076 S3)"; status=1; }
+section "$d/SKILL.md" '^## Output Contract' | grep -E 'Quality passes' | grep -qiE 'small run[^.]*lens' || { echo "FAIL SKILL.md Quality passes must give the lens line on small runs too (trial-v076 S3)"; status=1; }
+grep -E 'gets a \*\*Lenses\*\* field' "$cl" | grep -qE '[0-9]+ confirmed · [0-9]+ refuted · [0-9]+ unverifiable' || { echo "FAIL critique-lenses.md Lenses example must use the numeric count format (trial-v076 S3)"; status=1; }
+
+# T4: reports in the chat, the form holds only the question (S1).
+h18="$(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ')"
+grep -qiE 'written in the chat' <<<"$h18" && grep -qiE 'form holds only the question' <<<"$h18" || { echo "FAIL Hard Rule 18 must put reports in the chat and only the question in the form (trial-v076 S1)"; status=1; }
+grep -E '^Ask the user to apply it' "$r/routing.md" | grep -qiE 'item[^.]*title' || { echo "FAIL routing.md confirmation question must name the item and its title (trial-v076 S1)"; status=1; }
+section "$d/SKILL.md" '^## Output Contract' | grep -qiE 'next-step question[^.]*form' || { echo "FAIL SKILL.md Output Contract must end with the next-step question form (trial-v076 S1)"; status=1; }
+
+# T5: adoption records measure.js counts and the Sync snapshot (S4).
+if [[ -f "$bf" ]]; then
+  grep -E '^2\. Pick the representative' "$bf" | grep -qiE 'never skip' || { echo "FAIL brownfield.md must never skip measure.js (trial-v076 S4)"; status=1; }
+  grep -E '^- Write .PRODUCT\.md.' "$bf" | grep -qF 'Health' && grep -E '^- Write .PRODUCT\.md.' "$bf" | grep -qF 'Sync snapshot' || { echo "FAIL brownfield.md DESIGN.md must carry the Health counts and the Sync snapshot (trial-v076 S4)"; status=1; }
+else
+  echo "FAIL missing references/brownfield.md (trial-v076 S4)"; status=1
+fi
+# Review and verify follow-ups (trial-v076 L5).
+grep -E '^After the report, ask the next-step' "$d/SKILL.md" | grep -qiE "change run's question is the opt-in form.*read-only run keeps its own choices" || { echo "FAIL SKILL.md closing question: opt-in form only on adopted change runs, read-only keeps its own choices (trial-v076 L5)"; status=1; }
+grep -E '^\*\*Adopted file\*\*' "$r/brief.md" | grep -qiE 'no Dark mode or frames' || { echo "FAIL brief.md adopted dark-mode condition must match brownfield.md (trial-v076 L5)"; status=1; }
+grep -qiE 'missing ones once more[^.]*wait for the reply before writing .PRODUCT\.md.[^.]*not confirmed. only after' "$r/brief.md" || { echo "FAIL brief.md must ask unanswered open questions once more before writing PRODUCT.md (trial-v076 L5)"; status=1; }
+section "$d/SKILL.md" '^## Output Contract' | grep -E 'Warnings' | grep -qiE "change run's opt-ins" || { echo "FAIL SKILL.md Warnings must limit the adopted opt-in form to change runs (trial-v076 L5)"; status=1; }
+for f in workflow-project.md workflow-screen.md; do grep -E 'impeccable present' "$r/$f" | grep -qF 'brief.md' || { echo "FAIL $f impeccable init must ask the brief.md fields (trial-v076 L5)"; status=1; }; done
+grep -qiE 'say why in its description' <<<"$(section "$d/SKILL.md" '^## Hard Rules' | grep -E '^18\. ')" || { echo "FAIL Hard Rule 18 must give the recommendation's reason in its description (trial-v076 L5)"; status=1; }
+grep -qE '^## Health' "$d/assets/DESIGN.template.md" || { echo "FAIL DESIGN.template.md must have a Health section (trial-v076 S4)"; status=1; }
+
 # T7: README with install and usage for Claude Code and Claude Desktop.
 readme="README.md"  # relative to the repository root; the script cds there at the top
 if [[ -f "$readme" ]]; then

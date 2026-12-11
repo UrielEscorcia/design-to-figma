@@ -9,7 +9,7 @@ The file already is the design. Adoption learns it and records it locally; it ne
 Adoption writes nothing to Figma. Load `figma-use` first, then:
 
 1. Run [snapshot.js](../assets/scripts/snapshot.js) unchanged as the `use_figma` code, one call; never a rewritten or summarizing script, and keep its output shape (`styles` stays `{ text, effect }`). It returns the pages with their top-level frames, components, text and effect styles, and the variables with their values per mode.
-2. Pick the representative frames: the screens the request concerns, plus up to 10 more that cover the main flows (ask for links when the file is large and the request names no area). Run [measure.js](../assets/scripts/measure.js) on them in one call. It reports contrast, the text-size floor, touch targets, values not bound to a variable or style, and detached-component candidates.
+2. Pick the representative frames: the screens the request concerns, plus up to 10 more that cover the main flows (ask for links when the file is large and the request names no area). Run [measure.js](../assets/scripts/measure.js) on them in one call; never skip it, since the Health counts come only from it. It reports contrast, the text-size floor, touch targets, values not bound to a variable or style, and detached-component candidates.
 3. Take `get_screenshot` of 2 or 3 of those frames to read the look.
 
 When the file is not accessible, stop as in [sync-rules.md](sync-rules.md) (Missing or stale header).
@@ -19,7 +19,7 @@ When the file is not accessible, stop as in [sync-rules.md](sync-rules.md) (Miss
 - **Page map:** the role of each existing page, using this skill's roles (Brief, Foundations, Components, Screens) where a page fits one, for example `Screens → "App v2"`, `Components → "Library"`, `Brief → none`. Pages with no role (archive, playground) stay out of the map and are never touched. Ask when the screens page is unclear.
 - **System inventory:** the variables, styles and components found, with counts, or "none" for each that is missing. A file with no variables is recorded as using hardcoded values, with the most frequent ones read from the measured frames.
 - **Look:** the style, palette, type, radius, elevation and density as the file shows them. It is treated like a provided look ([style-discovery.md](style-discovery.md) section 0; [proposals.md](proposals.md), Provided look): style discovery is not asked, and the palette and type are recorded, not proposed. Record it as observed in the adopted file, with the date, never as provided by the user: the user did not choose it, the file shows it.
-- **Brief:** inferred from the screens (product, main flows, UI language and locale from the copy; the locale is recorded as observed in the adopted file). Only what the file cannot show is asked: users, problem, dark mode when there is no Dark mode or frames.
+- **Brief:** inferred from the screens (product, main flows, UI language and locale from the copy; the locale is recorded as observed in the adopted file). Only what the file cannot show is asked: users, problem, dark mode when there is no Dark mode or frames ([brief.md](brief.md)).
 - **Health:** the measure.js counts (unbound values, contrast and text-floor failures, detached candidates). It is information for the user, never a fix list applied during adoption.
 
 ## 3. Confirm and record
@@ -30,7 +30,7 @@ Send one adoption summary: the page map, the system inventory, the look in one l
 
 **A change request** (the first one, or the first after a read-only run) shows the adoption summary and asks the brief questions the file could not answer (step 2, Brief) as the adoption step, after the preflight write path and before any question about the change itself (Hard Rule 18). Never write inferred answers in place of asking: an answer the user skipped is recorded as "not confirmed". After the user confirms or corrects the summary:
 
-- Write `PRODUCT.md` and `DESIGN.md` to the confirmed write path ([preflight.md](preflight.md)). `DESIGN.md` carries the Figma header with `scope: adopted`, the page map, the tokens as the file has them (variables, or the observed hardcoded values marked as such) and the existing components.
+- Write `PRODUCT.md` and `DESIGN.md` to the confirmed write path ([preflight.md](preflight.md)). `DESIGN.md` carries the Figma header with `scope: adopted`, the page map, the tokens as the file has them (variables, or the observed hardcoded values marked as such), the existing components, a `## Health` section with the measure.js counts and the `## Sync snapshot` from step 1.
 - Store the snapshot from step 1 as the sync baseline ([sync-rules.md](sync-rules.md)), with `lastSync`.
 
 Then continue the user's request on its route.

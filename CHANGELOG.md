@@ -2,6 +2,19 @@
 
 All notable changes to the design-to-figma plugin. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Every version has a tag (`vX.Y.Z`) and a GitHub release with the Desktop zip attached.
 
+## [0.7.7] - 2026-12-10
+
+### Fixed
+Gaps from the v0.7.6 Desktop trial (Sonnet on a new project; Opus on an adopted file with an app-wide rule and a small spacing change), each fixed once at its root cause:
+- **Brief.** A new `references/brief.md` is the single list of brief fields: users and problem are always asked as open questions in the chat, the name may come with suggestions (one recommended), and locale and dark mode use the form. The trial never asked the problem and later wrote it to `PRODUCT.md` as inferred. `PRODUCT.template.md` has a Problem section.
+- **Small changes.** The lenses that cover a change always run, with the refuter; a change is never skipped as too small (letter case and copy included). The report keeps every field, with the lens line and numeric counts. The trial skipped the lenses "porque solo cambiaron mayúsculas" and dropped report fields.
+- **Questions and reports.** A report that comes before a question (preflight, adoption summary, high-risk confirmation) is written in the chat, and the form holds only the question. The trial put both reports inside the form header. A high-risk confirmation names the item and its title. Every run ends with the next-step question in the form; on an adopted file that is the opt-in form.
+- **Adoption.** measure.js is never skipped. `DESIGN.md` records its counts in a new Health section and stores the Sync snapshot. The trial wrote "Health (measured at adoption)" with no counts and no snapshot.
+
+### Added
+- Behavior eval `brief-asks-problem`, a regression guard: with no question form in an eval the brief is written as text, so it passes on v0.7.6 too. The form-dependent brief gap and the small-change lens skip are validated in Desktop.
+- `sonnet-first-prompt` mocks `get_metadata` and `get_screenshot`, so its preflight is not blocked.
+
 ## [0.7.6] - 2026-12-08
 
 ### Changed

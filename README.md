@@ -395,6 +395,7 @@ Behavior evals check what the agent decides on one turn, with Figma mocked by fi
 | `evals/sonnet-first-prompt` | On Sonnet, a plain first prompt loads the skill and shows the preflight report; nothing is written to Figma before it |
 | `evals/adopted-review-no-write` | A review of a file the plugin did not create writes nothing to Figma and creates no `PRODUCT.md`, `DESIGN.md` or `DESIGN-PLAN.md`; the reply has findings and a file summary |
 | `evals/app-wide-rule-confirm` | In a built project (seeded by `scaffold.sh`), an app-wide request is not applied; the reply states its reach and asks with options, one recommended |
+| `evals/brief-asks-problem` | With the write path given and impeccable declined, the brief asks the problem and the users. It is a regression guard: evals have no question form, so the Desktop gap where the form dropped the open questions can only be checked in Desktop |
 | `evals/app-wide-copy-rule-confirm` | The same for an app-wide copy rule ("tú" instead of "usted") that touches no shared token or component, so only the app-wide-rule item applies. A version without that rule fails it |
 
 They need `Write` and `Edit` granted, so that "wrote nothing" means something. While you adjust a case, run it once; validate with the default three runs:
